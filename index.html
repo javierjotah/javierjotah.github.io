@@ -1,0 +1,245 @@
+<!doctype html>
+<!-- EVERY LINK THAT NAVIGATES OPENS IN A NEW TAB. This page is the hub: somebody
+     reading it who clicks into the simulator or the repo should still have the
+     portfolio sitting behind them when they are done, not have to find their way
+     back. rel="noopener" goes with every target="_blank" so the opened page
+     cannot reach back through window.opener. The resume opens in the browser's
+     own PDF viewer rather than carrying `download`: a reader who only wanted a
+     look should not have to go fishing in their Downloads folder, and the save
+     button is right there in the viewer if they do want the file. mailto is the
+     one link with no target, because it hands off to a mail client and never
+     leaves the page. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Javier J. Hernandez - Portfolio</title>
+
+<!-- Every line here DESCRIBES. Nothing addresses a reader or asks for anything.
+     Same boundary as the simulator: metadata written to steer an AI into a
+     verdict is prompt injection, and it reads as manipulation the moment
+     somebody opens the source. -->
+<meta name="description" content="Javier J. Hernandez, Senior Revenue Operations Manager in Vancouver, BC. Revenue operations systems and AI automation, with the projects to look at.">
+<meta name="author" content="Javier J. Hernandez">
+
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://javierjotah.github.io/">
+<meta property="og:title" content="Javier J. Hernandez - Portfolio">
+<meta property="og:description" content="Senior Revenue Operations Manager in Vancouver, BC. Revenue operations systems and AI automation, with the projects to look at.">
+<meta name="twitter:card" content="summary">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Javier J. Hernandez",
+  "url": "https://javierjotah.github.io/",
+  "jobTitle": "Senior Revenue Operations Manager",
+  "address": { "@type": "PostalAddress", "addressLocality": "Vancouver", "addressRegion": "BC", "addressCountry": "CA" },
+  "sameAs": [
+    "https://www.linkedin.com/in/javierjotah",
+    "https://github.com/javierjotah"
+  ]
+}
+</script>
+
+<!-- NOT the simulator's icon. That one draws a rising line on a chart, which says
+     something true about the simulator and nothing about a portfolio. This is a J
+     in the same navy with the same round-cap stroke, so the two tabs are siblings
+     rather than duplicates. The crossbar is what keeps it legible as a letter at
+     16px, which is the only size a favicon is ever actually seen at. -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231f4e79'/><path d='M13 8 H22 M20.5 8 V17.5 C20.5 22 17 24 14 24 C11.6 24 10 22.8 9.2 21' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+
+<style>
+  /* Tokens lifted from the simulator's base.css so the two sites are one system.
+
+     THE LAYOUT IS A DESKTOP LAYOUT, not the article page widened. Prose still
+     sits on a readable measure because past about 800px the eye loses the start
+     of the next line, but the measure is now one column of two rather than a
+     centred stripe. The rail holds who he is and how to reach him and stays put
+     while the work scrolls, so the page fills a laptop without a line of prose
+     ever getting too long to read. Below 880px the rail becomes a header and
+     the whole thing is the single column again. */
+  :root{
+    --ink:#14181f; --muted:#6b7785; --accent:#1f4e79;
+    --line:#dfe4ea; --line2:#e7ecf1; --panel:#fbfcfd;
+    --good:#1a6b47; --good-soft:#e8f4ee; --good-line:#b8ddc9;
+    --warn:#a8620a; --warn-soft:#fdf3e4; --warn-line:#e8cfa4;
+    color-scheme: light;
+  }
+  *{box-sizing:border-box}
+  html,body{height:auto}
+  body{margin:0; background:#fff; color:var(--ink);
+    font:400 16px/1.62 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    -webkit-text-size-adjust:100%}
+
+  .shell{max-width:64rem; margin:0 auto; padding:64px 40px 80px;
+    display:grid; grid-template-columns:18rem 1fr; gap:4.5rem; align-items:start}
+
+  /* --- the rail --- */
+  /* 28px, not 31: at 31 the name breaks after "Javier J." in an 18rem rail,
+     which is the one place on the page a bad line break is unmissable. */
+  .rail{position:sticky; top:64px}
+  h1{margin:0; font-size:28px; line-height:1.2; letter-spacing:-.015em; font-weight:650}
+  .role{margin:9px 0 0; font-size:16px; line-height:1.45; color:var(--muted)}
+  .railrule{height:1px; background:var(--line2); margin:22px 0}
+  .railnav{display:flex; flex-direction:column; gap:8px; font-size:15.5px}
+  .railnav a{color:var(--accent); text-decoration:none; font-weight:600}
+  .railnav a:hover{text-decoration:underline}
+  .railnav .mail{font-size:14.5px; word-break:break-all}
+
+  /* --- the work --- */
+  .work{min-width:0; max-width:41rem}
+  .intro{margin:0 0 44px; font-size:16.5px}
+
+  /* The uppercase letter-spaced label is the console's section marker,
+     reused here so the page is recognisably the same hand. */
+  .label{font-size:11px; letter-spacing:.07em; text-transform:uppercase;
+    color:#5c6674; font-weight:600; margin:0 0 14px}
+
+  section{margin-bottom:44px}
+  section:last-of-type{margin-bottom:0}
+
+  .card{border:1px solid var(--line); border-radius:8px; background:var(--panel);
+    padding:19px 21px 21px; margin-bottom:14px}
+  .card:last-child{margin-bottom:0}
+
+  .cardhead{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:9px}
+  .cardhead h2{margin:0; font-size:18.5px; line-height:1.3; font-weight:650}
+  .cardhead h2 a{color:var(--accent); text-decoration:none}
+  .cardhead h2 a:hover{text-decoration:underline}
+
+  .status{font-size:10.5px; letter-spacing:.06em; text-transform:uppercase;
+    font-weight:600; border-radius:9px; padding:2px 8px; line-height:1.5;
+    white-space:nowrap; position:relative; top:-1px}
+  .status.live{background:var(--good-soft); color:var(--good); border:1px solid var(--good-line)}
+  .status.wip{background:var(--warn-soft); color:var(--warn); border:1px solid var(--warn-line)}
+
+  .card p{margin:0; font-size:15.5px; line-height:1.6}
+
+  /* The buttons get room on BOTH sides. The first pass had 16px above and 13px
+     below, which put the caveat close enough to the button to read as part of
+     it. Javier flagged the gap below; the one above was the same mistake. */
+  .actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:22px}
+  .cta{display:inline-block; padding:10px 18px; border-radius:7px;
+    text-decoration:none; font-weight:600; font-size:15px;
+    background:var(--accent); color:#fff; border:1px solid var(--accent)}
+  .cta:hover{background:#1a4267}
+  .cta.ghost{background:#fff; color:var(--accent)}
+  .cta.ghost:hover{background:#f3f6f9}
+  /* `.card p` above is class+element and outranks a bare `.note`, so the first
+     version of this rule was discarded wholesale: the caveat got no top margin
+     at all and sat flush against the buttons, at body size instead of 13.5px.
+     Qualifying it with .card wins the cascade back. */
+  .card p.note{margin-top:20px; font-size:13.5px; color:var(--muted)}
+  /* The source link rides on the caveat line in the same grey. A repo is
+     supporting evidence for the thing above it, not a second destination of
+     equal weight, and a matched pair of buttons said it was. */
+  /* nowrap so the label moves to the next line whole rather than breaking into
+     "Source" / "on GitHub", which is the one break an underline makes obvious. */
+  .card p.note a{color:var(--muted); font-weight:400; text-decoration:underline;
+    text-underline-offset:2px; text-decoration-color:#b9c2cc; white-space:nowrap}
+  .card p.note a:hover{color:var(--accent); text-decoration-color:var(--accent)}
+  .card p.note .sep{color:#c3cbd4; margin:0 6px}
+
+  /* Below 880 the two columns cannot both hold their measure, so the rail
+     stops being a rail: it unsticks, goes back to the top as a header, and
+     the contact links move to the foot where they were. */
+  @media (max-width:880px){
+    .shell{display:block; max-width:40rem; padding:48px 16px 56px}
+    .rail{position:static}
+    .railrule{margin:24px 0 30px}
+    .railnav{display:none}
+    .work{max-width:none}
+    .footlinks{display:block}
+  }
+  .footlinks{display:none; margin-top:44px; padding-top:22px; border-top:1px solid var(--line2)}
+  .footlinks a{color:var(--accent); text-decoration:none; font-weight:600}
+  .footlinks a:hover{text-decoration:underline}
+  .footlinks .sep{color:#c3cbd4; margin:0 8px}
+  .footlinks p{margin:0; font-size:15.5px}
+
+  @media (max-width:560px){
+    h1{font-size:25px}
+    .intro{font-size:16px}
+    .actions{flex-direction:column; gap:9px}
+    .cta{display:block; text-align:center}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <aside class="rail">
+    <h1>Javier J. Hernandez</h1>
+    <p class="role">Senior Revenue Operations Manager. Vancouver, BC.</p>
+    <div class="railrule"></div>
+    <nav class="railnav">
+      <a href="https://www.linkedin.com/in/javierjotah" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="Javier_J_Hernandez_Resume_2026.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+      <a class="mail" href="mailto:javierjhg2000@gmail.com">javierjhg2000@gmail.com</a>
+    </nav>
+  </aside>
+
+  <main class="work">
+
+    <p class="intro">I spend my time on the unglamorous half of go-to-market: routing,
+    territories, data contracts, and the governance that makes a number trustworthy.
+    Lately I have been pairing that with AI to build the systems myself.</p>
+
+    <section>
+      <p class="label">Projects</p>
+
+      <article class="card">
+        <div class="cardhead">
+          <h2><a href="https://javierjotah.github.io/comp-plan-simulator/" target="_blank" rel="noopener">Comp Plan Simulator</a></h2>
+          <span class="status live">Live</span>
+        </div>
+        <p>A compensation plan designer that cannot produce a plan without the argument for
+        it, then runs a full quarter against that plan to show who it pays and who it punishes
+        before it becomes somebody's income. Grounded in eleven published benchmarks.
+        Twenty-eight checkers re-derive every printed figure.</p>
+        <div class="actions">
+          <a class="cta" href="https://javierjotah.github.io/comp-plan-simulator/" target="_blank" rel="noopener">Open the simulator</a>
+        </div>
+        <p class="note">It is a console built for a wide screen. A phone gets the write-up
+        instead. <a href="https://github.com/javierjotah/comp-plan-simulator" target="_blank" rel="noopener">Source on GitHub</a></p>
+      </article>
+
+      <article class="card">
+        <div class="cardhead">
+          <h2>Account Scoring Simulator</h2>
+          <span class="status wip">In progress</span>
+        </div>
+        <p>A quarter at a fictional SaaS company, replayed week by week. 150 events across
+        405 accounts, from calls and email replies to intent signals, title changes and lost
+        deals. An AI agent reads each one, decides what it means under a scoring model I
+        designed, and tells the right person what to do next. Every decision is on the record
+        with its reasoning. Code does the maths, the agent reads the language, and people make
+        every call.</p>
+      </article>
+    </section>
+
+    <section>
+      <p class="label">How I build</p>
+      <p style="margin:0">I design the model and write the specification before any code
+      exists, then build from it with Claude Code and n8n and fix what comes back. Revenue
+      operations used to need two people, the one who knew what the business needed and the
+      one who could build the system to serve it. These projects are me finding out how much
+      of that one person can now cover.</p>
+    </section>
+
+    <div class="footlinks">
+      <p>
+        <a href="https://www.linkedin.com/in/javierjotah" target="_blank" rel="noopener">LinkedIn</a>
+        <span class="sep">·</span>
+        <a href="Javier_J_Hernandez_Resume_2026.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+        <span class="sep">·</span>
+        <a href="mailto:javierjhg2000@gmail.com">javierjhg2000@gmail.com</a>
+      </p>
+    </div>
+
+  </main>
+</div>
+</body>
+</html>
